@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosangela Carneiro - Costura | Tabela de Preços</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e0e7ff 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '✂️';
+            font-size: 4rem;
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            opacity: 0.1;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .search-box input {
+            width: 70%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin-right: 10px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+        }
+
+        .search-box button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #ad66ce 0%, #ae5dce 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-2px);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 1rem 0;
+        }
+
+        .service-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .service-details {
+            background: #f8f9ff;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .contact-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #25D366;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .search-box input {
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        .highlight {
+            animation: pulse 2s infinite;
+            border-left-color: #27ae60 !important;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>✂️ Rosangela Carneiro</h1>
+            <p>Costura de Qualidade | Tabela de Preços Atualizada</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Pesquise: barra de cala, encomenda, vestido, conserto...">
+            <button onclick="searchServices()">🔍 Buscar</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+            <div class="service-card">
+                <div class="service-title">👗 Barra de Calça</div>
+                <div class="price">R$ 25,00 - R$ 45,00</div>
+                <div class="service-description">
+                    Ajuste perfeito na barra de calças, saias e vestidos.
+                </div>
+                <div class="service-details">
+                    <strong>✅ Calça:</strong> R$ 25,00<br>
+                    <strong>✅ Vestido:</strong> R$ 35-45,00<br>
+                    <strong>⚡ Prazo:</strong> 1 dia
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-title">🧵 Encomenda de Roupas</div>
+                <div class="price">A partir de R$ 150,00</div>
+                <div class="service-description">
+                    Roupas sob medida: vestidos, ternos, fantasias personalizadas.
+                </div>
+                <div class="service-details">
+                    <strong>✅ Vestido festa:</strong> R$ 250+<br>
+                    <strong>✅ Orçamento:</strong> Gratuito<br>
+                    <strong>⏱️ Prazo:</strong> 7-15 dias
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-title">👖 Conserto de Calça Jeans</div>
+                <div class="price">R$ 20,00 - R$ 60,00</div>
+                <div class="service-description">
+                    Rasgo, troca de zíper, ajuste de cintura e pernas.
+                </div>
+                <div class="service-details">
+                    <strong>✅ Zíper:</strong> R$ 35,00<br>
+                    <strong>✅ Rasgo:</strong> R$ 25-40,00<br>
+                    <strong>⭐ Especialidade!</strong>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-title">👠 Ajuste de Vestido</div>
+                <div class="price">R$ 40,00 - R$ 120,00</div>
+                <div class="service-description">
+                    Alargamento, encurtamento, ajuste de ombro e decote.
+                </div>
+                <div class="service-details">
+                    <strong>✅ Noiva:</strong> R$ 100-200,00<br>
+                    <strong>✅ Festa:</strong> R$ 60-120,00<br>
+                    <strong>📏 Medida exata</strong>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-title">🧷 Conserto Rápido</div>
+                <div class="price">R$ 15,00 - R$ 35,00</div>
+                <div class="service-description">
+                    Botão, costura à mão, bainha simples, remendo.
+                </div>
+                <div class="service-details">
+                    <strong>✅ Botão:</strong> R$ 15,00<br>
+                    <strong>✅ Remendo:</strong> R$ 25,00<br>
+                    <strong>⚡ Mesmo dia!</strong>
+                </div>
+            </div>
+
+            <div class="service-card highlight">
+                <div class="service-title">👑 Pacote Noiva Completo</div>
+                <div class="price">R$ 350,00</div>
+                <div class="service-description">
+                    1º prova + ajustes ilimitados + vestido + 2 madrinhas.
+                </div>
+                <div class="service-details">
+                    <strong>💍 ECONOMIA:</strong> 25% OFF<br>
+                    <strong>⭐ Mais procurado!</strong><br>
+                    <strong>📅 Agende já</strong>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-title">🎓 Uniforme Escolar</div>
+                <div class="price">R$ 30,00 - R$ 50,00</div>
+                <div class="service-description">
+                    Confecção e ajuste de uniformes escolares completos.
+                </div>
+                <div class="service-details">
+                    <strong>✅ Camisa:</strong> R$ 30,00<br>
+                    <strong>✅ Conjunto:</strong> R$ 130-150,00<br>
+                    <strong>👨‍👩‍👧‍👦 Para turmas</strong>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-title">👜 Bolsa e Mochila</div>
+                <div class="price">R$ 30,00 - R$ 80,00</div>
+                <div class="service-description">
+                    Conserto, reforço, troca de alça e forro.
+                </div>
+                <div class="service-details">
+                    <strong>✅ Alça:</strong> R$ 40,00<br>
+                    <strong>✅ Forro:</strong> R$ 50-80,00<br>
+                    <strong>👜 Profissional</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h2>📞 Faça seu Orçamento Hoje!</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #667eea;">
+                WhatsApp imediato | Orçamento grátis | 25 anos de experiência
+            </p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div>📱 WhatsApp</div>
+                    <div class="contact-number">(42) 99836-3188</div>
+                    <div style="font-size: 0.9rem;">Clique para chamar</div>
+                </div>
+                <div class="contact-item">
+                    <div>📍 Endereço</div>
+                    <div>Rua Xenofonte Freitas Lopes, 89</div>
+                    <div>Monte Castelo- Laranjeiras do Sul/PR</div>
+                </div>
+                <div class="contact-item">
+                    <div>⏰ Horário</div>
+                    <div>Seg-Sáb: 8h-19h</div>
+                    <div>Atendimento por agendamento</div>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; padding: 1.5rem; background: #f0f8ff; border-radius: 10px;">
+                <strong>💡 Dica:</strong> Traga a peça e medidas para orçamento preciso!
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Rosangela Carneiro - Costura Profissional | Preços válidos até 31/12/2026</p>
+    </footer>
+
+    <script>
+        function searchServices() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.service-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.service-title').textContent.toLowerCase();
+                const description = card.querySelector('.service-description').textContent.toLowerCase();
+                
+                if (title.includes(input) || description.includes(input) || input === '') {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeInUp 0.5s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchServices();
+            }
+        });
+
+        // WhatsApp automático
+        document.querySelectorAll('.contact-number').forEach(el => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', () => {
+                window.open('https://wa.me/5511999999999', '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
